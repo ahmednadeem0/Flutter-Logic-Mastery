@@ -1,5 +1,7 @@
 import 'dart:ui';
 import 'package:flutter/material.dart';
+import 'package:flutter_logic_master/screens/one.dart';
+import 'package:flutter_logic_master/screens/task_model.dart';
 
 class FirstScreen extends StatefulWidget {
   const FirstScreen({super.key});
@@ -9,13 +11,15 @@ class FirstScreen extends StatefulWidget {
 }
 
 class _FirstScreenState extends State<FirstScreen> {
+  final List<TaskModel> tasks = [
+    TaskModel(
+      title: "Reverse Text Logic",
+      subtitle: "Category: Logic",
+      screen: One(),
+    ),
+  ];
   @override
   Widget build(BuildContext context) {
-    final List<String> tasks = [
-      "Reverse Text Logic",
-      "Character Counter",
-      "Vowel Finder",
-    ];
     return Scaffold(
       backgroundColor: Color(0xff0e101f),
       appBar: AppBar(
@@ -55,22 +59,39 @@ class _FirstScreenState extends State<FirstScreen> {
                       ),
                     ),
                     title: Text(
-                      tasks[index],
+                      tasks[index].title,
                       style: TextStyle(
                         color: Colors.white,
                         fontWeight: FontWeight.bold,
                       ),
                     ),
                     subtitle: Text(
-                      "Category: Logic",
+                      tasks[index].subtitle,
                       style: TextStyle(color: Colors.white70),
                     ),
-                    trailing: Icon(
-                      Icons.arrow_forward_ios,
-                      color: Colors.white,
-                      size: 16,
+                    trailing: IconButton(
+                      icon: Icon(
+                        Icons.arrow_forward_ios,
+                        color: Colors.white,
+                        size: 16,
+                      ),
+                      onPressed: () {
+                        Navigator.push(
+                          context,
+                          MaterialPageRoute(
+                            builder: (context) => tasks[index].screen,
+                          ),
+                        );
+                      },
                     ),
-                    onTap: () {},
+                    onTap: () {
+                      Navigator.push(
+                        context,
+                        MaterialPageRoute(
+                          builder: (context) => tasks[index].screen,
+                        ),
+                      );
+                    },
                   ),
                 ),
               ),
