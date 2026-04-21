@@ -33,7 +33,7 @@ class _OneState extends State<One> {
     return ChangeNotifierProvider(
       create: (context) => TextReverseProvider(),
       child: Scaffold(
-        backgroundColor: Color(0xff0e101f),
+        backgroundColor: UiHelper.primery,
         appBar: AppBar(
           title: Text(
             "Task 01",
@@ -42,7 +42,7 @@ class _OneState extends State<One> {
           iconTheme: IconThemeData(color: Colors.white),
           elevation: 0,
           centerTitle: true,
-          backgroundColor: Color(0xff0e101f),
+          backgroundColor: UiHelper.primery,
         ),
 
         body: Padding(

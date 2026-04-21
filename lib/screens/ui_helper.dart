@@ -22,4 +22,6 @@ class UiHelper {
   }) {
     return ElevatedButton(onPressed: onPressed, child: Text(text));
   }
+
+  static Color primery = Color(0xff0e101f);
 }

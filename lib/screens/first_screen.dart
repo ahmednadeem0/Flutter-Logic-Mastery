@@ -2,6 +2,8 @@ import 'dart:ui';
 import 'package:flutter/material.dart';
 import 'package:flutter_logic_master/screens/one.dart';
 import 'package:flutter_logic_master/screens/task_model.dart';
+import 'package:flutter_logic_master/screens/two.dart';
+import 'package:flutter_logic_master/screens/ui_helper.dart';
 
 class FirstScreen extends StatefulWidget {
   const FirstScreen({super.key});
@@ -17,11 +19,16 @@ class _FirstScreenState extends State<FirstScreen> {
       subtitle: "Category: Logic",
       screen: One(),
     ),
+    TaskModel(
+      title: "Reverse Text Logic",
+      subtitle: "Category: Logic",
+      screen: Two(),
+    ),
   ];
   @override
   Widget build(BuildContext context) {
     return Scaffold(
-      backgroundColor: Color(0xff0e101f),
+      backgroundColor: UiHelper.primery,
       appBar: AppBar(
         title: Text(
           "Flutter Logic Mastery",
