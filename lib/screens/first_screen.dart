@@ -1,6 +1,7 @@
 import 'dart:ui';
 import 'package:flutter/material.dart';
 import 'package:flutter_logic_master/screens/one.dart';
+import 'package:flutter_logic_master/screens/three.dart';
 import 'package:flutter_logic_master/screens/task_model.dart';
 import 'package:flutter_logic_master/screens/two.dart';
 import 'package:flutter_logic_master/screens/ui_helper.dart';
@@ -16,13 +17,21 @@ class _FirstScreenState extends State<FirstScreen> {
   final List<TaskModel> tasks = [
     TaskModel(
       title: "Reverse Text Logic",
-      subtitle: "Category: Logic",
+      subtitle: " Input 'Hello' -> Output 'olleH'. Use split, reversed, join.",
       screen: One(),
     ),
     TaskModel(
-      title: "Reverse Text Logic",
-      subtitle: "Category: Logic",
+      title: " Character Counter",
+      subtitle: "Real-time update 'Count: 12' as user types in TextField",
+
       screen: Two(),
+    ),
+
+    TaskModel(
+      title: "Vowel Finder",
+      subtitle:
+          "Button click par bataye ke text mein kitne vowels (a,e,i,o,u) hain.",
+      screen: Three(),
     ),
   ];
   @override
